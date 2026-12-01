@@ -7,6 +7,7 @@ import type {
 
 import type { CalItem, Data, Feed, Interview, MailItem, Move, Role, Stage, Tab } from '../types'
 import { eventName } from './connectors'
+import { banner } from './marks'
 import {
   QUESTIONS, STAGES, TOPICS, appliedThisWeek, companyView, daysBetween, heroSvg, markSvg, nextMoves, plural, progress, ringSvg, sameCompany,
   stageLabel, tileSvg, topicBars, whenText,
@@ -139,14 +140,19 @@ function feedNote(x: Ctx, feed: Feed<unknown>, what: string, retry: Press, key: 
 }
 
 function header(x: Ctx) {
-  const { Box, Text, Button, Input } = x.ui
+  const { Box, Text, Button, Input, Svg } = x.ui
   const unread = x.mail.items.filter(m => m.unread && m.kind !== 'applied').length
   const q = x.form.ask ?? ''
   return (
     <Box key="header" flexDirection="column" gap={1}>
+      {Svg ? (
+        <Box key="vu-bar" backgroundColor="#000000" paddingX={1}>
+          <Svg source={banner('Career Services')} alt="Vanderbilt University Career Services" height={56} />
+        </Box>
+      ) : null}
       <Box flexDirection="row" justifyContent="space-between" alignItems="center">
         <Box flexDirection="column">
-          <Text size="title" weight="bold">Career Services</Text>
+          {Svg ? null : <Text size="title" weight="bold">Vanderbilt University · Career Services</Text>}
           <Text size="caption" dimColor>{plural(x.d.roles.filter(r => r.stage !== 'archived').length, 'role')} · {people(x.d.people.length)}</Text>
         </Box>
         <Button key="refresh" dimColor onPress={x.act.refresh}>↻</Button>

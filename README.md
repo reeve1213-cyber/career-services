@@ -2,6 +2,10 @@
 
 A job-search dashboard that lives in a pane beside your Claude Code chat. It keeps your roles, the people you know at each company, your conversations and follow-ups, interview practice and your own notes in one place. If Gmail and Google Calendar are connected in Claude, it also reads them: recruiting mail is matched to the roles you track, and deadlines and interviews show up under Coming up.
 
+It is Vanderbilt University Career Services' pane: on the desktop app it wears the university's V mark and wordmark and
+its black, cream and gold, used with the Career Center's approval. Each person runs it inside their own Claude, so your
+Claude login is your account and nobody else sees your search.
+
 Everything is stored as plain JSON and markdown files in one folder you own (`~/.career-services`). The pane reads your mail and calendar but never sends, deletes or changes anything there.
 
 ## What's in the pane

@@ -8,6 +8,7 @@ import {
   stageLabel, transcript, withRole, withStage,
 } from './data'
 import type { Guide } from '../types'
+import { paint } from './look'
 import { render } from './views'
 import type { Act, Ctx, UI } from './views'
 
@@ -159,13 +160,15 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const el = $.ui.resolve(e)
-    const ui: UI = {
+    const raw: UI = {
       Box: el.Box, Text: el.Text, Button: el.Button, Link: el.Link,
       Svg: 'Svg' in el ? el.Svg : undefined,
       Input: 'Input' in el ? el.Input : undefined,
       Select: 'Select' in el ? el.Select : undefined,
       Markdown: 'Markdown' in el ? el.Markdown : undefined,
     }
+    const look = e.surface === 'desktop' ? paint(raw, 'dark') : null
+    const ui: UI = look ?? raw
     const d = await read($, data)
     if (!d) {
       const { Box, Text } = ui
@@ -297,6 +300,7 @@ export const register: Register = on => {
       today,
       width: Math.max(300, Math.min(620, ((e.viewport?.columns ?? 60) - 4) * 8)),
     }
-    return render(x)
+    const { Box } = ui
+    return look ? <Box flexDirection="column" flexGrow={1} backgroundColor={look.page}>{render(x)}</Box> : render(x)
   })
 }
